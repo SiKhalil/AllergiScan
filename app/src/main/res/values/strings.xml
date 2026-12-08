@@ -59,6 +59,12 @@
     <string name="allergenes_vide_desc">Touchez le bouton + pour ajouter votre premier allergène.</string>
     <string name="ajouter">Ajouter</string>
     <string name="aucun_synonyme">Aucun synonyme</string>
+    <string name="allergenes_astuce">Touchez un allergène pour voir sa fiche</string>
+    <string name="fiche_ou_se_cache">Où se cache-t-il ?</string>
+    <string name="fiche_symptomes">Symptômes possibles</string>
+    <string name="fiche_conseils">Conseils</string>
+    <string name="modifier">Modifier</string>
+    <string name="fermer">Fermer</string>
 
     <string name="form_titre_ajout">Nouvel allergène</string>
     <string name="form_titre_modif">Modifier l\'allergène</string>
@@ -78,6 +84,9 @@
 
     <string name="historique_titre">Historique</string>
     <string name="historique_sous_titre">Tous les plats que vous avez enregistrés</string>
+    <string name="stat_surs">Sûrs</string>
+    <string name="stat_allergene_frequent">Allergène le plus détecté : %1$s</string>
+    <string name="stat_aucun_allergene_frequent">Aucun allergène détecté pour l\'instant</string>
     <string name="historique_vide">Aucun scan enregistré</string>
     <string name="historique_vide_desc">Analysez un plat puis touchez Enregistrer pour le retrouver ici.</string>
 
@@ -89,11 +98,16 @@
     <string name="format_date">dd/MM/yyyy \'à\' HH:mm</string>
 
     <string name="carte_plats">Plats courants</string>
-    <string name="carte_plats_desc">Voir d\'un coup d\'œil les plats sûrs</string>
+    <string name="carte_plats_desc">Choisir un plat connu et l\'analyser</string>
     <string name="plats_titre">Plats courants</string>
-    <string name="plats_sous_titre">Verdict calculé avec vos allergènes</string>
+    <string name="plats_sous_titre">Choisissez un plat puis lancez l\'analyse</string>
     <string name="hint_recherche">Rechercher un plat ou un ingrédient</string>
-    <string name="plats_sans_allergene">Ajoutez vos allergènes pour voir un verdict sur chaque plat</string>
+    <string name="scanner">Scanner</string>
+    <string name="plat_charge">Vérifiez les ingrédients puis touchez Analyser</string>
+    <string name="categorie_tous">Tous</string>
+    <string name="categorie_tunisien">Tunisien</string>
+    <string name="categorie_international">International</string>
+    <string name="categorie_dessert">Dessert</string>
     <string name="plats_aucun_resultat">Aucun plat trouvé</string>
     <string name="plats_aucun_resultat_desc">Essayez un autre nom ou un ingrédient.</string>
 

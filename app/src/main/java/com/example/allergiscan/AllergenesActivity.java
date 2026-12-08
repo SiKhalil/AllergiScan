@@ -1,5 +1,6 @@
 package com.example.allergiscan;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.database.Cursor;
 import android.os.Bundle;
@@ -14,8 +15,11 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.example.allergiscan.data.Helper;
+import com.example.allergiscan.model.Allergene;
+import com.example.allergiscan.util.AnalyseurAllergenes;
 import com.example.allergiscan.util.Verdicts;
 
 public class AllergenesActivity extends AppCompatActivity
@@ -99,8 +103,50 @@ public class AllergenesActivity extends AppCompatActivity
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+        Allergene allergene = helper.getOneAllergene((int) id);
+        int index = indexFiche(allergene.getNom());
+        if (index == -1) {
+            ouvrirFormulaire(allergene.getId());
+        } else {
+            afficherFiche(allergene, index);
+        }
+    }
+
+    private int indexFiche(String nom) {
+        String[] noms = getResources().getStringArray(R.array.suggestions_noms);
+        String nomNormalise = AnalyseurAllergenes.normaliser(nom);
+        for (int i = 0; i < noms.length; i++) {
+            if (AnalyseurAllergenes.normaliser(noms[i]).equals(nomNormalise)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    private void afficherFiche(final Allergene allergene, int index) {
+        View vue = getLayoutInflater().inflate(R.layout.dialog_fiche_allergene, null);
+        TextView tvSources = vue.findViewById(R.id.tvFicheSources);
+        TextView tvSymptomes = vue.findViewById(R.id.tvFicheSymptomes);
+        TextView tvConseils = vue.findViewById(R.id.tvFicheConseils);
+        tvSources.setText(getResources().getStringArray(R.array.suggestions_synonymes)[index]);
+        tvSymptomes.setText(getResources().getStringArray(R.array.fiches_symptomes)[index]);
+        tvConseils.setText(getResources().getStringArray(R.array.fiches_conseils)[index]);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(allergene.getNom())
+                .setView(vue)
+                .setNegativeButton(R.string.fermer, null)
+                .setPositiveButton(R.string.modifier, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        ouvrirFormulaire(allergene.getId());
+                    }
+                })
+                .show();
+    }
+
+    private void ouvrirFormulaire(int id) {
         Intent intent = new Intent(this, AllergeneFormActivity.class);
-        intent.putExtra("id", (int) id);
+        intent.putExtra("id", id);
         startActivity(intent);
     }
 

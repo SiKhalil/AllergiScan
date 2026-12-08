@@ -81,7 +81,7 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         if (plat != null) {
             etPlat.setText(plat.getNom());
             etIngredients.setText(plat.getIngredients());
-            analyser();
+            Toast.makeText(this, R.string.plat_charge, Toast.LENGTH_LONG).show();
         }
     }
 

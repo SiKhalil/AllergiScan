@@ -12,9 +12,9 @@ ingrédients d'un plat. L'application affiche un verdict clair et coloré : **Pl
 
 - **Accueil** : salutation personnalisée, nombre d'allergènes suivis, verdict du dernier scan, trois cartes de navigation, bouton **Urgence** (composeur téléphonique) et accès aux paramètres.
 - **Scanner un plat** : nom du plat, ingrédients séparés par des virgules, provenance (Fait maison / Restaurant / Emballé, mémorisée), analyse, carte de résultat animée, liste des ingrédients à risque, **Enregistrer**, **Partager**, **Prévenir un proche** (SMS, seulement en cas de danger).
-- **Plats courants** : catalogue de 30 plats (tunisiens, internationaux, desserts) avec un verdict calculé en direct à partir de vos allergènes (pastille verte, orange ou rouge). Recherche par nom ou ingrédient. Un toucher ouvre le scan déjà rempli et analysé, modifiable si la recette servie est différente.
-- **Mes allergènes** : liste avec gravité colorée, ajout via le bouton flottant, modification et suppression avec confirmation, suggestions rapides pour les 14 allergènes réglementaires (Gluten, Lait, Œufs, Arachide, Fruits à coque, Soja, Poisson, Crustacés, Mollusques, Sésame, Céleri, Moutarde, Lupin, Sulfites) avec leurs noms cachés (caséine, lactosérum, malt, épeautre, albumine…), doublons refusés.
-- **Historique** : liste des scans enregistrés (pastille colorée, nom, date), détail d'un scan avec partage et suppression.
+- **Plats courants** : catalogue de 30 plats (tunisiens, internationaux, desserts), filtre par catégorie (Tous / Tunisien / International / Dessert) et recherche par nom ou ingrédient. Un toucher ouvre l'écran de scan avec le nom et les ingrédients déjà remplis ; l'utilisateur vérifie ou modifie la recette puis lance lui-même l'analyse.
+- **Mes allergènes** : liste avec gravité colorée, ajout via le bouton flottant, modification et suppression avec confirmation, suggestions rapides pour les 14 allergènes réglementaires (Gluten, Lait, Œufs, Arachide, Fruits à coque, Soja, Poisson, Crustacés, Mollusques, Sésame, Céleri, Moutarde, Lupin, Sulfites) avec leurs noms cachés (caséine, lactosérum, malt, épeautre, albumine…), doublons refusés. Toucher un de ces 14 allergènes ouvre sa **fiche** (où il se cache, symptômes possibles, conseils) avec un bouton **Modifier** ; un allergène personnalisé ouvre directement le formulaire.
+- **Historique** : statistiques en haut de l'écran (nombre de scans Sûrs / Attention / Danger et allergène le plus détecté), liste des scans enregistrés (pastille colorée, nom, date), détail d'un scan avec partage et suppression.
 - **Paramètres** : prénom, numéro d'urgence (190 par défaut), nom et téléphone d'un proche, **mode strict** (toute correspondance devient un danger).
 
 ### Règles d'analyse
@@ -54,6 +54,7 @@ com.example.allergiscan
            PrefsManager                          (SharedPreferences)
            Animations                            (apparition, secousse, pop, couleur, pression)
            Verdicts                              (couleur, titre et icône d'un verdict ou d'une gravité)
+           Statistiques                          (allergène le plus détecté, testée)
   (racine) MainActivity, ScanActivity, AllergenesActivity, AllergeneFormActivity,
            HistoriqueActivity, DetailScanActivity, PlatsActivity, ParametresActivity   (contrôleurs)
 ```
@@ -86,7 +87,9 @@ gradlew assembleDebug
 gradlew testDebugUnitTest
 ```
 
-Les tests unitaires (`AnalyseurAllergenesTest`, 8 tests) couvrent : plat sûr, attention, danger, mode strict, « lait » contre « laitue », accents et pluriels, nom caché (lactosérum) et conservation du texte saisi.
+Les tests unitaires (10 tests) couvrent :
+- `AnalyseurAllergenesTest` (8) : plat sûr, attention, danger, mode strict, « lait » contre « laitue », accents et pluriels, nom caché (lactosérum) et conservation du texte saisi ;
+- `StatistiquesTest` (2) : allergène le plus détecté dans l'historique, et cas sans aucun allergène.
 
 ## Checklist de test manuel
 
@@ -98,9 +101,9 @@ Les tests unitaires (`AnalyseurAllergenesTest`, 8 tests) couvrent : plat sûr, a
 - [ ] Scanner « Gratin » : `pommes de terre, crème, sel` → **Attention** (orange).
 - [ ] Scanner « Pizza » : `farine, tomate, mozzarella` → **Danger** (rouge) et bouton **Prévenir un proche**.
 - [ ] Laisser un champ vide et toucher **Analyser** : message d'erreur et secousse.
-- [ ] Plats courants : vérifier les pastilles (Couscous rouge avec Gluten sévère, Salade de fruits verte), rechercher « oeuf », toucher un plat et vérifier que le scan s'ouvre déjà analysé.
-- [ ] Plats courants sans aucun allergène : le bandeau orange invite à en ajouter.
-- [ ] Enregistrer les scans, ouvrir l'historique, ouvrir un détail, partager, supprimer.
+- [ ] Plats courants : filtrer sur « Dessert », rechercher « oeuf », toucher « Crêpes » : le formulaire est rempli mais aucun résultat n'apparaît avant d'avoir touché **Analyser**.
+- [ ] Enregistrer les scans, ouvrir l'historique, vérifier les compteurs Sûrs / Attention / Danger et l'allergène le plus détecté, ouvrir un détail, partager, supprimer.
+- [ ] Mes allergènes : toucher « Gluten » ouvre sa fiche ; **Modifier** ouvre le formulaire.
 - [ ] Bouton **Urgence** : le composeur s'ouvre avec le numéro enregistré.
 - [ ] **Prévenir un proche** : l'application SMS s'ouvre avec le message prérempli.
 - [ ] **Partager** : le sélecteur d'applications s'ouvre.

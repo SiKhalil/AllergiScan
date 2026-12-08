@@ -43,6 +43,14 @@
                 android:layout_marginTop="4dp"
                 android:textColor="@color/colorWhiteSoft"
                 android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/allergenes_astuce"
+                android:textColor="@color/colorWhiteSoft"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <FrameLayout

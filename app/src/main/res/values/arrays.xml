@@ -34,6 +34,40 @@
         <item>vin, vinaigre, fruits secs, abricots secs, dioxyde de soufre, bisulfite, E220</item>
     </string-array>
 
+    <string-array name="fiches_symptomes">
+        <item>Ballonnements, douleurs abdominales, diarrhée, fatigue. Chez les cœliaques, lésions de l\'intestin même avec de petites quantités.</item>
+        <item>Urticaire, eczéma, vomissements, diarrhée, nez qui coule. Rarement choc anaphylactique.</item>
+        <item>Rougeurs, urticaire, gonflement des lèvres, troubles digestifs, parfois gêne respiratoire.</item>
+        <item>Démangeaisons dans la bouche, gonflement de la gorge, difficulté à respirer. Risque élevé de choc anaphylactique.</item>
+        <item>Picotements dans la bouche, urticaire, gonflement du visage, gêne respiratoire, choc anaphylactique possible.</item>
+        <item>Urticaire, démangeaisons, troubles digestifs, nez qui coule.</item>
+        <item>Urticaire, vomissements, gonflement, gêne respiratoire. Les vapeurs de cuisson peuvent suffire à déclencher une réaction.</item>
+        <item>Urticaire, gonflement des lèvres, vomissements, asthme, choc anaphylactique possible.</item>
+        <item>Douleurs abdominales, vomissements, urticaire, gêne respiratoire.</item>
+        <item>Urticaire, gonflement, asthme, choc anaphylactique possible même avec de petites quantités.</item>
+        <item>Démangeaisons dans la bouche, urticaire, gonflement, parfois réaction grave.</item>
+        <item>Urticaire, gonflement de la bouche, troubles digestifs, gêne respiratoire.</item>
+        <item>Urticaire, gonflement, asthme. Réaction croisée fréquente chez les allergiques à l\'arachide.</item>
+        <item>Crise d\'asthme, toux, maux de tête, rougeurs, surtout chez les personnes asthmatiques.</item>
+    </string-array>
+
+    <string-array name="fiches_conseils">
+        <item>Préférez le riz, le maïs, le sarrasin et le quinoa. Attention à la contamination dans les fritures et les sauces épaissies à la farine.</item>
+        <item>Utilisez des boissons végétales (riz, avoine, amande si toléré). Lisez les étiquettes des plats industriels, du pain et des charcuteries.</item>
+        <item>Méfiez-vous des pâtisseries, de la panure, des sauces et des pâtes fraîches. Certains vaccins contiennent des traces d\'œuf : signalez-le au médecin.</item>
+        <item>Gardez toujours votre stylo d\'adrénaline sur vous. Évitez les produits « peut contenir des traces » et prévenez le restaurant.</item>
+        <item>Vérifiez les desserts orientaux, le pesto, les céréales et le chocolat. Les traces suffisent parfois à déclencher une réaction.</item>
+        <item>Le soja se cache dans les plats industriels, les sauces asiatiques et les substituts de viande. Lisez la liste des additifs.</item>
+        <item>Évitez les bouillons, les sauces asiatiques et les huiles de friture partagées avec du poisson.</item>
+        <item>Attention aux soupes de poisson, paellas et plats asiatiques. Le même bouillon peut servir pour plusieurs plats.</item>
+        <item>Vérifiez les plats de fruits de mer et les sauces. Les calamars frits partagent souvent l\'huile des autres fritures.</item>
+        <item>Méfiez-vous du pain, des biscuits, du houmous et des desserts orientaux comme la halwa.</item>
+        <item>Le céleri se cache dans les soupes, bouillons cubes, épices et charcuteries.</item>
+        <item>Attention aux sauces, vinaigrettes, mayonnaises et plats préparés.</item>
+        <item>La farine de lupin est utilisée dans certains pains et pâtisseries. Lisez les étiquettes.</item>
+        <item>Vérifiez les vins, vinaigres, fruits secs et jus industriels. Mentionnés sur l\'étiquette au-delà de 10 mg/kg.</item>
+    </string-array>
+
     <string-array name="plats_noms">
         <item>Couscous à l\'agneau</item>
         <item>Brik à l\'oeuf</item>

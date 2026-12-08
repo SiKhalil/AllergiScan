@@ -16,6 +16,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.allergiscan.data.Helper;
+import com.example.allergiscan.util.AnalyseurAllergenes;
+import com.example.allergiscan.util.Statistiques;
 import com.example.allergiscan.util.Verdicts;
 
 import java.text.SimpleDateFormat;
@@ -28,6 +30,11 @@ public class HistoriqueActivity extends AppCompatActivity
     private ImageButton btnRetour;
     private ListView lvScans;
     private LinearLayout layoutVide;
+    private LinearLayout layoutStats;
+    private TextView tvNbSurs;
+    private TextView tvNbAttention;
+    private TextView tvNbDanger;
+    private TextView tvAllergeneFrequent;
     private Helper helper;
     private SimpleCursorAdapter adapter;
     private SimpleDateFormat formatDate;
@@ -44,6 +51,11 @@ public class HistoriqueActivity extends AppCompatActivity
         btnRetour = findViewById(R.id.btnRetour);
         lvScans = findViewById(R.id.lvScans);
         layoutVide = findViewById(R.id.layoutVide);
+        layoutStats = findViewById(R.id.layoutStats);
+        tvNbSurs = findViewById(R.id.tvNbSurs);
+        tvNbAttention = findViewById(R.id.tvNbAttention);
+        tvNbDanger = findViewById(R.id.tvNbDanger);
+        tvAllergeneFrequent = findViewById(R.id.tvAllergeneFrequent);
         helper = new Helper(this);
         formatDate = new SimpleDateFormat(getString(R.string.format_date), Locale.FRANCE);
         lvScans.setEmptyView(layoutVide);
@@ -89,6 +101,21 @@ public class HistoriqueActivity extends AppCompatActivity
         super.onResume();
         adapter.changeCursor(helper.getAllScans());
         lvScans.scheduleLayoutAnimation();
+        afficherStatistiques();
+    }
+
+    private void afficherStatistiques() {
+        tvNbSurs.setText(String.valueOf(helper.countScansParResultat(AnalyseurAllergenes.SUR)));
+        tvNbAttention.setText(String.valueOf(helper.countScansParResultat(AnalyseurAllergenes.ATTENTION)));
+        tvNbDanger.setText(String.valueOf(helper.countScansParResultat(AnalyseurAllergenes.DANGER)));
+        String frequent = Statistiques.allergeneLePlusFrequent(helper.getAllDetailsScans());
+        if (frequent.isEmpty()) {
+            tvAllergeneFrequent.setText(R.string.stat_aucun_allergene_frequent);
+        } else {
+            tvAllergeneFrequent.setText(getString(R.string.stat_allergene_frequent, frequent));
+        }
+        layoutStats.setVisibility(adapter.getCount() == 0 ? View.GONE : View.VISIBLE);
+        tvAllergeneFrequent.setVisibility(adapter.getCount() == 0 ? View.GONE : View.VISIBLE);
     }
 
     @Override

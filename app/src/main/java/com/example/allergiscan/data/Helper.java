@@ -85,14 +85,17 @@ public class Helper extends SQLiteOpenHelper {
     }
 
     public Cursor getAllPlats() {
-        return rechercherPlats("");
+        return rechercherPlats("", "");
     }
 
-    public Cursor rechercherPlats(String filtre) {
+    public Cursor rechercherPlats(String filtre, String categorie) {
         String motif = "%" + filtre + "%";
+        String motifCategorie = categorie.isEmpty() ? "%" : categorie;
         return getReadableDatabase().rawQuery("SELECT * FROM " + TABLE_PLAT
-                + " WHERE " + COL_NOM + " LIKE ? OR " + COL_INGREDIENTS + " LIKE ?"
-                + " ORDER BY " + COL_CATEGORIE + " DESC, " + COL_NOM + " ASC", new String[]{motif, motif});
+                + " WHERE (" + COL_NOM + " LIKE ? OR " + COL_INGREDIENTS + " LIKE ?)"
+                + " AND " + COL_CATEGORIE + " LIKE ?"
+                + " ORDER BY " + COL_CATEGORIE + " DESC, " + COL_NOM + " ASC",
+                new String[]{motif, motif, motifCategorie});
     }
 
     public Plat getOnePlat(int id) {
@@ -200,6 +203,27 @@ public class Helper extends SQLiteOpenHelper {
         }
         cursor.close();
         return scan;
+    }
+
+    public int countScansParResultat(int resultat) {
+        Cursor cursor = getReadableDatabase().rawQuery("SELECT COUNT(*) FROM " + TABLE_SCAN
+                + " WHERE " + COL_RESULTAT + " = ?", new String[]{String.valueOf(resultat)});
+        int total = 0;
+        if (cursor.moveToFirst()) {
+            total = cursor.getInt(0);
+        }
+        cursor.close();
+        return total;
+    }
+
+    public List<String> getAllDetailsScans() {
+        List<String> liste = new ArrayList<>();
+        Cursor cursor = getReadableDatabase().rawQuery("SELECT " + COL_DETAILS + " FROM " + TABLE_SCAN, null);
+        while (cursor.moveToNext()) {
+            liste.add(cursor.getString(0));
+        }
+        cursor.close();
+        return liste;
     }
 
     public Scan getLastScan() {
