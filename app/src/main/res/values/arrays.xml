@@ -9,24 +9,127 @@
         <item>Soja</item>
         <item>Poisson</item>
         <item>Crustacés</item>
+        <item>Mollusques</item>
         <item>Sésame</item>
         <item>Céleri</item>
         <item>Moutarde</item>
+        <item>Lupin</item>
         <item>Sulfites</item>
     </string-array>
 
     <string-array name="suggestions_synonymes">
-        <item>blé, farine, orge, seigle, avoine, semoule, pain, couscous, pâtes</item>
-        <item>lactose, fromage, beurre, crème, yaourt, caséine</item>
-        <item>oeuf, mayonnaise, albumine</item>
+        <item>blé, farine, orge, seigle, avoine, épeautre, kamut, semoule, malt, chapelure, pain, couscous, pâtes, nouilles de blé, boulgour, frik, biscuit</item>
+        <item>lactose, fromage, beurre, crème, yaourt, caséine, caséinate, lactosérum, petit-lait, babeurre, ghee, mozzarella, parmesan, emmental, gruyère, cheddar, ricotta, mascarpone, béchamel, lben, raïb</item>
+        <item>oeuf, jaune d\'oeuf, blanc d\'oeuf, mayonnaise, albumine, ovalbumine, lysozyme, meringue</item>
         <item>cacahuète, beurre de cacahuète, huile d\'arachide</item>
-        <item>amande, noisette, noix, noix de cajou, pistache</item>
-        <item>tofu, lécithine de soja, sauce soja</item>
-        <item>thon, saumon, cabillaud, anchois, sardine</item>
-        <item>crevette, crabe, homard, langoustine</item>
-        <item>tahini, graines de sésame</item>
-        <item>céleri-rave</item>
-        <item>graines de moutarde</item>
-        <item>vin, vinaigre, fruits secs</item>
+        <item>amande, noisette, noix, noix de cajou, pistache, noix de pécan, noix du Brésil, macadamia, praliné, frangipane, nougat, pignon</item>
+        <item>soya, tofu, lécithine de soja, sauce soja, edamame, miso, tempeh</item>
+        <item>thon, saumon, cabillaud, anchois, sardine, merlu, dorade, loup de mer, sauce de poisson, surimi</item>
+        <item>crevette, crabe, homard, langouste, langoustine, écrevisse</item>
+        <item>moule, huître, calamar, seiche, poulpe, encornet, escargot, palourde, coquille saint-jacques</item>
+        <item>tahini, tahina, graines de sésame, huile de sésame, halwa chamia, gomasio</item>
+        <item>céleri-rave, céleri branche, sel de céleri</item>
+        <item>graines de moutarde, huile de moutarde, sauce moutarde</item>
+        <item>lupini, farine de lupin</item>
+        <item>vin, vinaigre, fruits secs, abricots secs, dioxyde de soufre, bisulfite, E220</item>
+    </string-array>
+
+    <string-array name="plats_noms">
+        <item>Couscous à l\'agneau</item>
+        <item>Brik à l\'oeuf</item>
+        <item>Lablabi</item>
+        <item>Ojja merguez</item>
+        <item>Chorba frik</item>
+        <item>Mloukhia</item>
+        <item>Kafteji</item>
+        <item>Fricassé</item>
+        <item>Salade méchouia</item>
+        <item>Tajine tunisien</item>
+        <item>Pizza margherita</item>
+        <item>Lasagnes</item>
+        <item>Quiche lorraine</item>
+        <item>Burger</item>
+        <item>Sushi au saumon</item>
+        <item>Pad thaï</item>
+        <item>Salade César</item>
+        <item>Paella</item>
+        <item>Spaghetti bolognaise</item>
+        <item>Poulet rôti et frites</item>
+        <item>Soupe de lentilles</item>
+        <item>Makroudh</item>
+        <item>Bambalouni</item>
+        <item>Assida zgougou</item>
+        <item>Baklawa</item>
+        <item>Crêpes</item>
+        <item>Tiramisu</item>
+        <item>Mousse au chocolat</item>
+        <item>Crème caramel</item>
+        <item>Salade de fruits</item>
+    </string-array>
+
+    <string-array name="plats_categories">
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>Tunisien</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>International</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+        <item>Dessert</item>
+    </string-array>
+
+    <string-array name="plats_ingredients">
+        <item>semoule, agneau, pois chiches, carottes, courgettes, navets, tomate, huile d\'olive, harissa</item>
+        <item>feuille de brick à la farine, oeuf, thon, persil, câpres, huile de friture</item>
+        <item>pois chiches, pain rassis, cumin, ail, harissa, oeuf, huile d\'olive, thon, câpres</item>
+        <item>tomate, poivron, merguez, oeuf, harissa, ail, huile d\'olive</item>
+        <item>frik, agneau, tomate, pois chiches, céleri, oignon, persil</item>
+        <item>poudre de corète, boeuf, huile d\'olive, ail, laurier</item>
+        <item>poivron, courgette, citrouille, pomme de terre, tomate, oeuf, huile de friture</item>
+        <item>pain frit à la farine, thon, oeuf dur, pomme de terre, olives, harissa</item>
+        <item>poivron grillé, tomate grillée, ail, oignon, huile d\'olive, thon, oeuf dur</item>
+        <item>oeuf, poulet, fromage râpé, pomme de terre, persil, chapelure, cannelle</item>
+        <item>farine, levure, tomate, mozzarella, basilic, huile d\'olive</item>
+        <item>pâtes, boeuf haché, tomate, oignon, béchamel, lait, beurre, farine, parmesan</item>
+        <item>farine, beurre, oeuf, crème, lardons, muscade</item>
+        <item>pain aux graines de sésame, boeuf, cheddar, salade, tomate, sauce moutarde, cornichons</item>
+        <item>riz, saumon, algue nori, vinaigre de riz, sauce soja, sésame, wasabi</item>
+        <item>nouilles de riz, crevettes, oeuf, cacahuètes, sauce de poisson, tofu, citron vert</item>
+        <item>laitue, poulet, croûtons de pain, parmesan, oeuf, anchois, moutarde, huile d\'olive</item>
+        <item>riz, crevettes, moules, calamar, poulet, poivron, petits pois, safran</item>
+        <item>pâtes, boeuf haché, tomate, oignon, carotte, céleri, parmesan</item>
+        <item>poulet, pommes de terre, huile de tournesol, ail, thym, sel</item>
+        <item>lentilles, carotte, oignon, cumin, huile d\'olive</item>
+        <item>semoule, dattes, huile, miel, eau de fleur d\'oranger</item>
+        <item>farine, levure, sucre, huile de friture</item>
+        <item>graines de pin d\'Alep, farine, sucre, lait, oeuf, amande, pistache, noisette</item>
+        <item>feuilles de filo à la farine, amande, pistache, noisette, beurre, miel</item>
+        <item>farine, oeuf, lait, beurre, sucre</item>
+        <item>mascarpone, oeuf, sucre, café, biscuits à la cuillère, cacao</item>
+        <item>chocolat noir, oeuf, sucre, crème</item>
+        <item>lait, oeuf, sucre, vanille, caramel</item>
+        <item>orange, pomme, banane, fraise, menthe</item>
     </string-array>
 </resources>

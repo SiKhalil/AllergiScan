@@ -6,7 +6,9 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.allergiscan.R;
 import com.example.allergiscan.model.Allergene;
+import com.example.allergiscan.model.Plat;
 import com.example.allergiscan.model.Scan;
 import com.example.allergiscan.util.AnalyseurAllergenes;
 
@@ -16,10 +18,11 @@ import java.util.List;
 public class Helper extends SQLiteOpenHelper {
 
     private static final String NOM_BASE = "allergiScan";
-    private static final int VERSION = 1;
+    private static final int VERSION = 2;
 
     public static final String TABLE_ALLERGENE = "allergene";
     public static final String TABLE_SCAN = "scan";
+    public static final String TABLE_PLAT = "plat";
     public static final String COL_ID = "_id";
     public static final String COL_NOM = "nom";
     public static final String COL_GRAVITE = "gravite";
@@ -29,9 +32,14 @@ public class Helper extends SQLiteOpenHelper {
     public static final String COL_RESULTAT = "resultat";
     public static final String COL_DETAILS = "details";
     public static final String COL_DATE = "date_ms";
+    public static final String COL_CATEGORIE = "categorie";
+    public static final String COL_INGREDIENTS = "ingredients";
+
+    private final Context context;
 
     public Helper(Context context) {
         super(context, NOM_BASE, null, VERSION);
+        this.context = context;
     }
 
     @Override
@@ -48,13 +56,58 @@ public class Helper extends SQLiteOpenHelper {
                 + COL_RESULTAT + " INTEGER, "
                 + COL_DETAILS + " TEXT, "
                 + COL_DATE + " INTEGER)");
+        creerTablePlat(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_ALLERGENE);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SCAN);
-        onCreate(db);
+        if (oldVersion < 2) {
+            creerTablePlat(db);
+        }
+    }
+
+    private void creerTablePlat(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE " + TABLE_PLAT + " ("
+                + COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_NOM + " TEXT, "
+                + COL_CATEGORIE + " TEXT, "
+                + COL_INGREDIENTS + " TEXT)");
+        String[] noms = context.getResources().getStringArray(R.array.plats_noms);
+        String[] categories = context.getResources().getStringArray(R.array.plats_categories);
+        String[] ingredients = context.getResources().getStringArray(R.array.plats_ingredients);
+        for (int i = 0; i < noms.length; i++) {
+            ContentValues valeurs = new ContentValues();
+            valeurs.put(COL_NOM, noms[i]);
+            valeurs.put(COL_CATEGORIE, categories[i]);
+            valeurs.put(COL_INGREDIENTS, ingredients[i]);
+            db.insert(TABLE_PLAT, null, valeurs);
+        }
+    }
+
+    public Cursor getAllPlats() {
+        return rechercherPlats("");
+    }
+
+    public Cursor rechercherPlats(String filtre) {
+        String motif = "%" + filtre + "%";
+        return getReadableDatabase().rawQuery("SELECT * FROM " + TABLE_PLAT
+                + " WHERE " + COL_NOM + " LIKE ? OR " + COL_INGREDIENTS + " LIKE ?"
+                + " ORDER BY " + COL_CATEGORIE + " DESC, " + COL_NOM + " ASC", new String[]{motif, motif});
+    }
+
+    public Plat getOnePlat(int id) {
+        Cursor cursor = getReadableDatabase().query(TABLE_PLAT, null, COL_ID + " = ?",
+                new String[]{String.valueOf(id)}, null, null, null);
+        Plat plat = null;
+        if (cursor.moveToFirst()) {
+            plat = new Plat(
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_NOM)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_CATEGORIE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_INGREDIENTS)));
+        }
+        cursor.close();
+        return plat;
     }
 
     public long insertAllergene(Allergene allergene) {

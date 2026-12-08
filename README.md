@@ -12,7 +12,8 @@ ingrédients d'un plat. L'application affiche un verdict clair et coloré : **Pl
 
 - **Accueil** : salutation personnalisée, nombre d'allergènes suivis, verdict du dernier scan, trois cartes de navigation, bouton **Urgence** (composeur téléphonique) et accès aux paramètres.
 - **Scanner un plat** : nom du plat, ingrédients séparés par des virgules, provenance (Fait maison / Restaurant / Emballé, mémorisée), analyse, carte de résultat animée, liste des ingrédients à risque, **Enregistrer**, **Partager**, **Prévenir un proche** (SMS, seulement en cas de danger).
-- **Mes allergènes** : liste avec gravité colorée, ajout via le bouton flottant, modification et suppression avec confirmation, suggestions rapides (Gluten, Lait, Œufs, Arachide…) qui remplissent le nom et les synonymes, doublons refusés.
+- **Plats courants** : catalogue de 30 plats (tunisiens, internationaux, desserts) avec un verdict calculé en direct à partir de vos allergènes (pastille verte, orange ou rouge). Recherche par nom ou ingrédient. Un toucher ouvre le scan déjà rempli et analysé, modifiable si la recette servie est différente.
+- **Mes allergènes** : liste avec gravité colorée, ajout via le bouton flottant, modification et suppression avec confirmation, suggestions rapides pour les 14 allergènes réglementaires (Gluten, Lait, Œufs, Arachide, Fruits à coque, Soja, Poisson, Crustacés, Mollusques, Sésame, Céleri, Moutarde, Lupin, Sulfites) avec leurs noms cachés (caséine, lactosérum, malt, épeautre, albumine…), doublons refusés.
 - **Historique** : liste des scans enregistrés (pastille colorée, nom, date), détail d'un scan avec partage et suppression.
 - **Paramètres** : prénom, numéro d'urgence (190 par défaut), nom et téléphone d'un proche, **mode strict** (toute correspondance devient un danger).
 
@@ -35,11 +36,11 @@ ingrédients d'un plat. L'application affiche un verdict clair et coloré : **Pl
 | Couleurs dynamiques `setTextColor(ContextCompat.getColor(...))` avec `colorPrimary`, `colorPrimaryDark`, `colorAccent`, `colorRed`, `colorGreen`, `colorOrange` | Verdicts et gravités |
 | Méthode `init()` appelée dans `onCreate()` avec `findViewById()` | Toutes les activités |
 | Écouteurs explicites : `View.OnClickListener`, `SeekBar.OnSeekBarChangeListener`, `AdapterView.OnItemClickListener` | Tous les écrans |
-| Intents explicites `putExtra()` / `getIntent()` | Liste → formulaire (id), historique → détail (id) |
+| Intents explicites `putExtra()` / `getIntent()` | Liste → formulaire (id), historique → détail (id), plats courants → scan (platId) |
 | Intents implicites `ACTION_DIAL`, `ACTION_SENDTO` (`smsto:` + `sms_body`), `ACTION_SEND` (`text/plain` + chooser) | Urgence, prévenir un proche, partager |
 | Manifest déclarant toutes les activités (portrait) | `AndroidManifest.xml` |
-| SQLite : `Helper extends SQLiteOpenHelper`, `ContentValues`, `rawQuery`, `query` | `data/Helper.java` |
-| `ListView` + `SimpleCursorAdapter` + `ViewBinder` + layout d'item | Allergènes et historique |
+| SQLite : `Helper extends SQLiteOpenHelper`, `ContentValues`, `rawQuery`, `query`, `onUpgrade` (version 1 → 2) | `data/Helper.java` |
+| `ListView` + `SimpleCursorAdapter` + `ViewBinder` + layout d'item | Allergènes, historique, plats courants |
 | SharedPreferences | `util/PrefsManager.java` |
 | MVC : modèle (POJO), vue (layouts), contrôleur (activités) | Tout le projet |
 
@@ -47,20 +48,21 @@ ingrédients d'un plat. L'application affiche un verdict clair et coloré : **Pl
 
 ```
 com.example.allergiscan
-  model/   Allergene, Scan                       (modèle : POJO)
-  data/    Helper                                (base SQLite allergiScan)
+  model/   Allergene, Scan, Plat                 (modèle : POJO)
+  data/    Helper                                (base SQLite allergiScan, version 2)
   util/    AnalyseurAllergenes                   (logique pure Java, testée)
            PrefsManager                          (SharedPreferences)
            Animations                            (apparition, secousse, pop, couleur, pression)
            Verdicts                              (couleur, titre et icône d'un verdict ou d'une gravité)
   (racine) MainActivity, ScanActivity, AllergenesActivity, AllergeneFormActivity,
-           HistoriqueActivity, DetailScanActivity, ParametresActivity   (contrôleurs)
+           HistoriqueActivity, DetailScanActivity, PlatsActivity, ParametresActivity   (contrôleurs)
 ```
 
 Tables SQLite :
 
 - `allergene(_id, nom, gravite, synonymes)`
 - `scan(_id, plat, source, resultat, details, date_ms)`
+- `plat(_id, nom, categorie, ingredients)` : remplie au premier lancement depuis `arrays.xml`. Sur une installation existante, `onUpgrade` crée cette table sans toucher aux allergènes ni à l'historique.
 
 ## Animations
 
@@ -84,7 +86,7 @@ gradlew assembleDebug
 gradlew testDebugUnitTest
 ```
 
-Les tests unitaires (`AnalyseurAllergenesTest`) couvrent : plat sûr, attention, danger, mode strict, « lait » contre « laitue », accents et pluriels.
+Les tests unitaires (`AnalyseurAllergenesTest`, 8 tests) couvrent : plat sûr, attention, danger, mode strict, « lait » contre « laitue », accents et pluriels, nom caché (lactosérum) et conservation du texte saisi.
 
 ## Checklist de test manuel
 
@@ -96,6 +98,8 @@ Les tests unitaires (`AnalyseurAllergenesTest`) couvrent : plat sûr, attention,
 - [ ] Scanner « Gratin » : `pommes de terre, crème, sel` → **Attention** (orange).
 - [ ] Scanner « Pizza » : `farine, tomate, mozzarella` → **Danger** (rouge) et bouton **Prévenir un proche**.
 - [ ] Laisser un champ vide et toucher **Analyser** : message d'erreur et secousse.
+- [ ] Plats courants : vérifier les pastilles (Couscous rouge avec Gluten sévère, Salade de fruits verte), rechercher « oeuf », toucher un plat et vérifier que le scan s'ouvre déjà analysé.
+- [ ] Plats courants sans aucun allergène : le bandeau orange invite à en ajouter.
 - [ ] Enregistrer les scans, ouvrir l'historique, ouvrir un détail, partager, supprimer.
 - [ ] Bouton **Urgence** : le composeur s'ouvre avec le numéro enregistré.
 - [ ] **Prévenir un proche** : l'application SMS s'ouvre avec le message prérempli.

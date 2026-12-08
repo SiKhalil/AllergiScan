@@ -25,6 +25,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 import com.example.allergiscan.data.Helper;
 import com.example.allergiscan.model.Allergene;
+import com.example.allergiscan.model.Plat;
 import com.example.allergiscan.model.Scan;
 import com.example.allergiscan.util.AnalyseurAllergenes;
 import com.example.allergiscan.util.Animations;
@@ -68,6 +69,20 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         init();
         restaurerSource();
         Animations.apparitionDecalee(carteFormulaire);
+        chargerPlatDuCatalogue();
+    }
+
+    private void chargerPlatDuCatalogue() {
+        int platId = getIntent().getIntExtra("platId", -1);
+        if (platId == -1) {
+            return;
+        }
+        Plat plat = helper.getOnePlat(platId);
+        if (plat != null) {
+            etPlat.setText(plat.getNom());
+            etIngredients.setText(plat.getIngredients());
+            analyser();
+        }
     }
 
     private void init() {

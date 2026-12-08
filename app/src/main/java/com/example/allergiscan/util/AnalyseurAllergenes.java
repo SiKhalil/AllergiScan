@@ -98,7 +98,7 @@ public class AnalyseurAllergenes {
             return ingredients;
         }
         for (String morceau : texte.split("[,;\\r\\n]+")) {
-            String ingredient = normaliser(morceau);
+            String ingredient = morceau.trim();
             if (!ingredient.isEmpty()) {
                 ingredients.add(ingredient);
             }

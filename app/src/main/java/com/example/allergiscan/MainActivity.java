@@ -28,6 +28,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     private TextView tvDernierVerdict;
     private LinearLayout layoutStats;
     private MaterialCardView carteScanner;
+    private MaterialCardView cartePlats;
     private MaterialCardView carteAllergenes;
     private MaterialCardView carteHistorique;
     private MaterialButton btnUrgence;
@@ -40,7 +41,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         init();
-        Animations.apparitionDecalee(layoutStats, carteScanner, carteAllergenes, carteHistorique, btnUrgence);
+        Animations.apparitionDecalee(layoutStats, carteScanner, cartePlats, carteAllergenes, carteHistorique,
+                btnUrgence);
     }
 
     private void init() {
@@ -49,6 +51,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         tvDernierVerdict = findViewById(R.id.tvDernierVerdict);
         layoutStats = findViewById(R.id.layoutStats);
         carteScanner = findViewById(R.id.carteScanner);
+        cartePlats = findViewById(R.id.cartePlats);
         carteAllergenes = findViewById(R.id.carteAllergenes);
         carteHistorique = findViewById(R.id.carteHistorique);
         btnUrgence = findViewById(R.id.btnUrgence);
@@ -56,11 +59,13 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
         helper = new Helper(this);
         prefs = new PrefsManager(this);
         carteScanner.setOnClickListener(this);
+        cartePlats.setOnClickListener(this);
         carteAllergenes.setOnClickListener(this);
         carteHistorique.setOnClickListener(this);
         btnUrgence.setOnClickListener(this);
         btnParametres.setOnClickListener(this);
         Animations.effetPression(carteScanner);
+        Animations.effetPression(cartePlats);
         Animations.effetPression(carteAllergenes);
         Animations.effetPression(carteHistorique);
     }
@@ -97,6 +102,8 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
     public void onClick(View v) {
         if (v == carteScanner) {
             startActivity(new Intent(this, ScanActivity.class));
+        } else if (v == cartePlats) {
+            startActivity(new Intent(this, PlatsActivity.class));
         } else if (v == carteAllergenes) {
             startActivity(new Intent(this, AllergenesActivity.class));
         } else if (v == carteHistorique) {

@@ -88,6 +88,15 @@
     <string name="scan_supprime">Scan supprimé</string>
     <string name="format_date">dd/MM/yyyy \'à\' HH:mm</string>
 
+    <string name="carte_plats">Plats courants</string>
+    <string name="carte_plats_desc">Voir d\'un coup d\'œil les plats sûrs</string>
+    <string name="plats_titre">Plats courants</string>
+    <string name="plats_sous_titre">Verdict calculé avec vos allergènes</string>
+    <string name="hint_recherche">Rechercher un plat ou un ingrédient</string>
+    <string name="plats_sans_allergene">Ajoutez vos allergènes pour voir un verdict sur chaque plat</string>
+    <string name="plats_aucun_resultat">Aucun plat trouvé</string>
+    <string name="plats_aucun_resultat_desc">Essayez un autre nom ou un ingrédient.</string>
+
     <string name="parametres_titre">Paramètres</string>
     <string name="parametres_sous_titre">Votre profil et vos contacts d\'urgence</string>
     <string name="section_profil">Profil</string>

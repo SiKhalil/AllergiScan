@@ -63,6 +63,21 @@ public class AnalyseurAllergenesTest {
     }
 
     @Test
+    public void nomCacheEstDetecte() {
+        Allergene lait = new Allergene(4, "Lait", 2, "caséine, lactosérum");
+        List<Allergene> liste = new ArrayList<>();
+        liste.add(lait);
+        AnalyseurAllergenes.Resultat resultat = analyseur.analyser("sucre, Lactosérum en poudre", liste, false);
+        assertEquals(AnalyseurAllergenes.ATTENTION, resultat.getVerdict());
+    }
+
+    @Test
+    public void ingredientGardeSonTexteOriginal() {
+        AnalyseurAllergenes.Resultat resultat = analyseur.analyser("  Crème fraîche ", allergenes, false);
+        assertEquals("Crème fraîche", resultat.getCorrespondances().get(0).getIngredient());
+    }
+
+    @Test
     public void accentsEtPlurielsSontGeres() {
         assertTrue(analyseur.contientMotEntier("CRÈMES fraîches", "creme"));
         assertTrue(analyseur.contientMotEntier("2 oeufs", "oeuf"));
