@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AllergiScan</string>
+
+    <string name="bonjour">Bonjour</string>
+    <string name="bonjour_prenom">Bonjour, %1$s</string>
+    <string name="accueil_sous_titre">Mangez l\'esprit tranquille</string>
+    <string name="stat_allergenes">allergènes suivis</string>
+    <string name="stat_dernier_scan">dernier scan</string>
+    <string name="stat_aucun_scan">Aucun</string>
+    <string name="carte_scanner">Scanner un plat</string>
+    <string name="carte_scanner_desc">Vérifier les ingrédients d\'un plat</string>
+    <string name="carte_allergenes">Mes allergènes</string>
+    <string name="carte_allergenes_desc">Gérer la liste et la gravité</string>
+    <string name="carte_historique">Historique</string>
+    <string name="carte_historique_desc">Revoir les plats analysés</string>
+    <string name="urgence">Urgence</string>
+    <string name="parametres">Paramètres</string>
+    <string name="retour">Retour</string>
+    <string name="avertissement">AllergiScan est une aide et ne remplace pas la lecture de l\'étiquette ni un avis médical.</string>
+    <string name="credits">Projet LSI3 · Fattoum Mohamed Khalil et Sammoudi Ameni</string>
+
+    <string name="scan_titre">Scanner un plat</string>
+    <string name="scan_sous_titre">Saisissez les ingrédients, AllergiScan s\'occupe du reste</string>
+    <string name="hint_plat">Nom du plat</string>
+    <string name="hint_ingredients">Ingrédients (séparés par des virgules)</string>
+    <string name="source_titre">Provenance du plat</string>
+    <string name="source_maison">Fait maison</string>
+    <string name="source_restaurant">Restaurant</string>
+    <string name="source_emballe">Emballé</string>
+    <string name="analyser">Analyser</string>
+    <string name="verdict_sur">Plat sûr</string>
+    <string name="verdict_attention">Attention</string>
+    <string name="verdict_danger">Danger</string>
+    <string name="verdict_sur_desc">Aucun de vos allergènes n\'a été détecté.</string>
+    <string name="verdict_attention_desc">Des allergènes légers ou modérés ont été détectés.</string>
+    <string name="verdict_danger_desc">Ce plat contient un allergène dangereux pour vous.</string>
+    <string name="enregistrer">Enregistrer</string>
+    <string name="partager">Partager</string>
+    <string name="prevenir_proche">Prévenir un proche</string>
+    <string name="supprimer">Supprimer</string>
+    <string name="annuler">Annuler</string>
+    <string name="erreur_champ_vide">Ce champ est obligatoire</string>
+    <string name="aucun_allergene_titre">Aucun allergène enregistré</string>
+    <string name="aucun_allergene_message">Ajoutez d\'abord les allergènes que vous devez éviter pour pouvoir analyser un plat.</string>
+    <string name="ajouter_allergenes">Ajouter mes allergènes</string>
+    <string name="scan_enregistre">Scan enregistré dans l\'historique</string>
+    <string name="scan_deja_enregistre">Ce scan est déjà enregistré</string>
+    <string name="partager_via">Partager le résultat via</string>
+    <string name="contact_manquant">Ajoutez d\'abord un proche dans les paramètres</string>
+    <string name="aucune_application">Aucune application disponible pour cette action</string>
+    <string name="aucun_risque">Aucun ingrédient à risque</string>
+    <string name="partage_texte">AllergiScan · %1$s\nRésultat : %2$s\nProvenance : %3$s\n%4$s</string>
+    <string name="sms_texte">Alerte AllergiScan : le plat « %1$s » contient %2$s. Je préfère te prévenir.</string>
+
+    <string name="allergenes_titre">Mes allergènes</string>
+    <string name="allergenes_compte">%1$d allergène(s) enregistré(s)</string>
+    <string name="allergenes_vide">Aucun allergène pour l\'instant</string>
+    <string name="allergenes_vide_desc">Touchez le bouton + pour ajouter votre premier allergène.</string>
+    <string name="ajouter">Ajouter</string>
+    <string name="aucun_synonyme">Aucun synonyme</string>
+
+    <string name="form_titre_ajout">Nouvel allergène</string>
+    <string name="form_titre_modif">Modifier l\'allergène</string>
+    <string name="form_sous_titre">Nom, synonymes et niveau de gravité</string>
+    <string name="hint_nom">Nom de l\'allergène</string>
+    <string name="hint_synonymes">Synonymes (séparés par des virgules)</string>
+    <string name="suggestions">Suggestions rapides</string>
+    <string name="gravite">Gravité</string>
+    <string name="gravite_legere">Légère</string>
+    <string name="gravite_moderee">Modérée</string>
+    <string name="gravite_severe">Sévère</string>
+    <string name="doublon">Cet allergène existe déjà</string>
+    <string name="allergene_enregistre">Allergène enregistré</string>
+    <string name="allergene_supprime">Allergène supprimé</string>
+    <string name="confirmer_suppression_titre">Confirmer la suppression</string>
+    <string name="confirmer_suppression_message">Cette action est définitive. Voulez-vous continuer ?</string>
+
+    <string name="historique_titre">Historique</string>
+    <string name="historique_sous_titre">Tous les plats que vous avez enregistrés</string>
+    <string name="historique_vide">Aucun scan enregistré</string>
+    <string name="historique_vide_desc">Analysez un plat puis touchez Enregistrer pour le retrouver ici.</string>
+
+    <string name="detail_titre">Détail du scan</string>
+    <string name="label_source">Provenance</string>
+    <string name="label_date">Date</string>
+    <string name="label_details">Ingrédients à risque</string>
+    <string name="scan_supprime">Scan supprimé</string>
+    <string name="format_date">dd/MM/yyyy \'à\' HH:mm</string>
+
+    <string name="parametres_titre">Paramètres</string>
+    <string name="parametres_sous_titre">Votre profil et vos contacts d\'urgence</string>
+    <string name="section_profil">Profil</string>
+    <string name="section_urgence">Urgence</string>
+    <string name="hint_prenom">Prénom</string>
+    <string name="hint_urgence">Numéro d\'urgence</string>
+    <string name="hint_contact_nom">Nom du proche</string>
+    <string name="hint_contact_numero">Téléphone du proche</string>
+    <string name="mode_strict">Mode strict</string>
+    <string name="mode_strict_desc">Toute correspondance est considérée comme un danger</string>
+    <string name="parametres_enregistres">Paramètres enregistrés</string>
+</resources>

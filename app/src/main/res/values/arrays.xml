@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="suggestions_noms">
+        <item>Gluten</item>
+        <item>Lait</item>
+        <item>Œufs</item>
+        <item>Arachide</item>
+        <item>Fruits à coque</item>
+        <item>Soja</item>
+        <item>Poisson</item>
+        <item>Crustacés</item>
+        <item>Sésame</item>
+        <item>Céleri</item>
+        <item>Moutarde</item>
+        <item>Sulfites</item>
+    </string-array>
+
+    <string-array name="suggestions_synonymes">
+        <item>blé, farine, orge, seigle, avoine, semoule, pain, couscous, pâtes</item>
+        <item>lactose, fromage, beurre, crème, yaourt, caséine</item>
+        <item>oeuf, mayonnaise, albumine</item>
+        <item>cacahuète, beurre de cacahuète, huile d\'arachide</item>
+        <item>amande, noisette, noix, noix de cajou, pistache</item>
+        <item>tofu, lécithine de soja, sauce soja</item>
+        <item>thon, saumon, cabillaud, anchois, sardine</item>
+        <item>crevette, crabe, homard, langoustine</item>
+        <item>tahini, graines de sésame</item>
+        <item>céleri-rave</item>
+        <item>graines de moutarde</item>
+        <item>vin, vinaigre, fruits secs</item>
+    </string-array>
+</resources>

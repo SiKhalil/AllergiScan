@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#0F766E</color>
+    <color name="colorPrimaryDark">#134E4A</color>
+    <color name="colorAccent">#F59E0B</color>
+    <color name="colorSafe">#16A34A</color>
+    <color name="colorWarning">#EA580C</color>
+    <color name="colorDanger">#DC2626</color>
+    <color name="colorGreen">@color/colorSafe</color>
+    <color name="colorOrange">@color/colorWarning</color>
+    <color name="colorRed">@color/colorDanger</color>
+    <color name="colorBackground">#F0FDFA</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorText">#0F172A</color>
+    <color name="colorTextMuted">#64748B</color>
+    <color name="colorEmerald">#10B981</color>
+    <color name="colorPrimaryLight">#CCFBF1</color>
+    <color name="colorSafeLight">#DCFCE7</color>
+    <color name="colorWarningLight">#FFEDD5</color>
+    <color name="colorDangerLight">#FEE2E2</color>
+    <color name="colorWhite">#FFFFFF</color>
+    <color name="colorWhiteSoft">#CCFFFFFF</color>
+    <color name="colorWhiteGlass">#26FFFFFF</color>
+    <color name="colorDivider">#E2E8F0</color>
+</resources>
