@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.RadioButton;
@@ -15,23 +16,45 @@ import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.text.InputType;
 
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.mlkit.vision.barcode.common.Barcode;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.Text;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import com.example.allergiscan.data.Helper;
 import com.example.allergiscan.model.Allergene;
 import com.example.allergiscan.model.Plat;
 import com.example.allergiscan.model.Scan;
+import com.example.allergiscan.util.Alternatives;
 import com.example.allergiscan.util.AnalyseurAllergenes;
 import com.example.allergiscan.util.Animations;
+import com.example.allergiscan.util.OpenFoodFacts;
 import com.example.allergiscan.util.PrefsManager;
+import com.example.allergiscan.util.TexteEtiquette;
 import com.example.allergiscan.util.Verdicts;
 
+import org.json.JSONException;
+
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -54,6 +77,13 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
     private MaterialButton btnEnregistrer;
     private MaterialButton btnPartager;
     private MaterialButton btnPrevenir;
+    private MaterialButton btnCodeBarres;
+    private MaterialButton btnPhoto;
+    private TextView tvAlternatives;
+    private ActivityResultLauncher<Uri> appareilPhoto;
+    private ActivityResultLauncher<String> galerie;
+    private TextRecognizer lecteurTexte;
+    private List<Allergene> mesAllergenes;
     private Helper helper;
     private PrefsManager prefs;
     private AnalyseurAllergenes analyseur;
@@ -103,6 +133,11 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         btnEnregistrer = findViewById(R.id.btnEnregistrer);
         btnPartager = findViewById(R.id.btnPartager);
         btnPrevenir = findViewById(R.id.btnPrevenir);
+        btnCodeBarres = findViewById(R.id.btnCodeBarres);
+        btnPhoto = findViewById(R.id.btnPhoto);
+        tvAlternatives = findViewById(R.id.tvAlternatives);
+        lecteurTexte = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        creerLanceurs();
         helper = new Helper(this);
         prefs = new PrefsManager(this);
         analyseur = new AnalyseurAllergenes();
@@ -111,6 +146,8 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         btnEnregistrer.setOnClickListener(this);
         btnPartager.setOnClickListener(this);
         btnPrevenir.setOnClickListener(this);
+        btnCodeBarres.setOnClickListener(this);
+        btnPhoto.setOnClickListener(this);
     }
 
     private void restaurerSource() {
@@ -132,6 +169,10 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
             partager();
         } else if (v == btnPrevenir) {
             prevenirProche();
+        } else if (v == btnCodeBarres) {
+            choisirCodeBarres();
+        } else if (v == btnPhoto) {
+            choisirPhoto();
         }
     }
 
@@ -141,8 +182,8 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         if (!champsValides(plat, ingredients)) {
             return;
         }
-        List<Allergene> allergenes = helper.getListeAllergenes();
-        if (allergenes.isEmpty()) {
+        mesAllergenes = helper.getListeAllergenes();
+        if (mesAllergenes.isEmpty()) {
             proposerAjoutAllergenes();
             return;
         }
@@ -150,7 +191,7 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         prefs.enregistrerDerniereSource(rgSource.indexOfChild(boutonCoche));
         platAnalyse = plat;
         sourceAnalysee = boutonCoche.getText().toString();
-        resultat = analyseur.analyser(ingredients, allergenes, prefs.isModeStrict());
+        resultat = analyseur.analyser(ingredients, mesAllergenes, prefs.isModeStrict());
         scanEnregistre = false;
         afficherResultat();
     }
@@ -197,6 +238,9 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         String problemes = texteProblemes();
         tvProblemes.setText(problemes);
         tvProblemes.setVisibility(problemes.isEmpty() ? View.GONE : View.VISIBLE);
+        String alternatives = texteAlternatives();
+        tvAlternatives.setText(alternatives);
+        tvAlternatives.setVisibility(alternatives.isEmpty() ? View.GONE : View.VISIBLE);
         btnPrevenir.setVisibility(verdict == AnalyseurAllergenes.DANGER ? View.VISIBLE : View.GONE);
         carteResultat.setVisibility(View.VISIBLE);
         Animations.apparitionPop(carteResultat);
@@ -278,8 +322,219 @@ public class ScanActivity extends AppCompatActivity implements View.OnClickListe
         }
     }
 
+    private String texteAlternatives() {
+        String[] noms = getResources().getStringArray(R.array.suggestions_noms);
+        String[] propositions = getResources().getStringArray(R.array.alternatives);
+        List<String> traites = new ArrayList<>();
+        StringBuilder texte = new StringBuilder();
+        for (AnalyseurAllergenes.Correspondance c : resultat.getCorrespondances()) {
+            int index = Alternatives.indexDe(c.getAllergene(), noms);
+            if (index == -1 || traites.contains(c.getAllergene())) {
+                continue;
+            }
+            traites.add(c.getAllergene());
+            List<String> sures = Alternatives.sansRisque(propositions[index], mesAllergenes);
+            if (!sures.isEmpty()) {
+                texte.append("\n").append(getString(R.string.alternative_ligne, c.getAllergene(),
+                        TextUtils.join(", ", sures)));
+            }
+        }
+        if (texte.length() == 0) {
+            return "";
+        }
+        return getString(R.string.alternatives_titre) + texte;
+    }
+
+    private void choisirCodeBarres() {
+        String[] choix = {getString(R.string.code_barres_camera), getString(R.string.code_barres_saisie)};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.code_barres_titre)
+                .setItems(choix, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        if (which == 0) {
+                            scannerCodeBarres();
+                        } else {
+                            saisirCodeBarres();
+                        }
+                    }
+                })
+                .show();
+    }
+
+    private void scannerCodeBarres() {
+        GmsBarcodeScannerOptions options = new GmsBarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_EAN_13, Barcode.FORMAT_EAN_8,
+                        Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_E)
+                .build();
+        GmsBarcodeScanning.getClient(this, options).startScan()
+                .addOnSuccessListener(new OnSuccessListener<Barcode>() {
+                    @Override
+                    public void onSuccess(Barcode code) {
+                        chercherProduit(code.getRawValue());
+                    }
+                })
+                .addOnFailureListener(new OnFailureListener() {
+                    @Override
+                    public void onFailure(Exception e) {
+                        Toast.makeText(ScanActivity.this, R.string.erreur_scanner, Toast.LENGTH_LONG).show();
+                    }
+                });
+    }
+
+    private void saisirCodeBarres() {
+        final EditText etCode = new EditText(this);
+        etCode.setInputType(InputType.TYPE_CLASS_NUMBER);
+        etCode.setHint(R.string.hint_code);
+        FrameLayout conteneur = new FrameLayout(this);
+        int marge = (int) (24 * getResources().getDisplayMetrics().density);
+        conteneur.setPadding(marge, 0, marge, 0);
+        conteneur.addView(etCode);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.code_barres_titre)
+                .setView(conteneur)
+                .setNegativeButton(R.string.annuler, null)
+                .setPositiveButton(R.string.rechercher, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        String code = etCode.getText().toString().trim();
+                        if (!code.isEmpty()) {
+                            chercherProduit(code);
+                        }
+                    }
+                })
+                .show();
+    }
+
+    private void chercherProduit(final String code) {
+        Toast.makeText(this, R.string.recherche_en_cours, Toast.LENGTH_SHORT).show();
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final OpenFoodFacts.Produit produit = OpenFoodFacts.chercher(code);
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            afficherProduit(produit);
+                        }
+                    });
+                } catch (IOException | JSONException e) {
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            Toast.makeText(ScanActivity.this, R.string.erreur_reseau, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+            }
+        }).start();
+    }
+
+    private void afficherProduit(OpenFoodFacts.Produit produit) {
+        if (isFinishing() || isDestroyed()) {
+            return;
+        }
+        if (produit == null) {
+            Toast.makeText(this, R.string.produit_introuvable, Toast.LENGTH_LONG).show();
+            return;
+        }
+        remplirFormulaire(produit.getNom(), produit.getIngredients());
+        int message = produit.getIngredients().isEmpty() ? R.string.produit_sans_ingredients : R.string.plat_charge;
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+    }
+
+    private void remplirFormulaire(String plat, String ingredients) {
+        etPlat.setText(plat);
+        etIngredients.setText(ingredients);
+        tilPlat.setError(null);
+        tilIngredients.setError(null);
+        ((RadioButton) findViewById(R.id.rbEmballe)).setChecked(true);
+        carteResultat.setVisibility(View.GONE);
+    }
+
+    private void creerLanceurs() {
+        appareilPhoto = registerForActivityResult(new ActivityResultContracts.TakePicture(),
+                new ActivityResultCallback<Boolean>() {
+                    @Override
+                    public void onActivityResult(Boolean reussi) {
+                        if (reussi) {
+                            lireEtiquette(uriPhoto());
+                        }
+                    }
+                });
+        galerie = registerForActivityResult(new ActivityResultContracts.GetContent(),
+                new ActivityResultCallback<Uri>() {
+                    @Override
+                    public void onActivityResult(Uri image) {
+                        if (image != null) {
+                            lireEtiquette(image);
+                        }
+                    }
+                });
+    }
+
+    private Uri uriPhoto() {
+        File fichier = new File(getCacheDir(), "etiquette.jpg");
+        return FileProvider.getUriForFile(this, getPackageName() + ".photos", fichier);
+    }
+
+    private void choisirPhoto() {
+        String[] choix = {getString(R.string.photo_camera), getString(R.string.photo_galerie)};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.photo_titre)
+                .setItems(choix, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        try {
+                            if (which == 0) {
+                                appareilPhoto.launch(uriPhoto());
+                            } else {
+                                galerie.launch("image/*");
+                            }
+                        } catch (ActivityNotFoundException e) {
+                            Toast.makeText(ScanActivity.this, R.string.aucune_application, Toast.LENGTH_SHORT)
+                                    .show();
+                        }
+                    }
+                })
+                .show();
+    }
+
+    private void lireEtiquette(Uri image) {
+        Toast.makeText(this, R.string.lecture_en_cours, Toast.LENGTH_SHORT).show();
+        try {
+            lecteurTexte.process(InputImage.fromFilePath(this, image))
+                    .addOnSuccessListener(this, new OnSuccessListener<Text>() {
+                        @Override
+                        public void onSuccess(Text texte) {
+                            afficherEtiquette(TexteEtiquette.nettoyer(texte.getText()));
+                        }
+                    })
+                    .addOnFailureListener(this, new OnFailureListener() {
+                        @Override
+                        public void onFailure(Exception e) {
+                            Toast.makeText(ScanActivity.this, R.string.texte_introuvable, Toast.LENGTH_LONG)
+                                    .show();
+                        }
+                    });
+        } catch (IOException e) {
+            Toast.makeText(this, R.string.texte_introuvable, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void afficherEtiquette(String ingredients) {
+        if (ingredients.isEmpty()) {
+            Toast.makeText(this, R.string.texte_introuvable, Toast.LENGTH_LONG).show();
+            return;
+        }
+        remplirFormulaire(etPlat.getText().toString(), ingredients);
+        Toast.makeText(this, R.string.plat_charge, Toast.LENGTH_LONG).show();
+    }
+
     @Override
     protected void onDestroy() {
+        lecteurTexte.close();
         helper.close();
         super.onDestroy();
     }

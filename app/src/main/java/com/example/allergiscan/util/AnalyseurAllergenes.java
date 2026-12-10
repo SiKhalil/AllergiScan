@@ -59,6 +59,9 @@ public class AnalyseurAllergenes {
     public Resultat analyser(String texteIngredients, List<Allergene> allergenes, boolean modeStrict) {
         List<Correspondance> correspondances = new ArrayList<>();
         for (String ingredient : decouperIngredients(texteIngredients)) {
+            if (normaliser(ingredient).startsWith("sans ")) {
+                continue;
+            }
             for (Allergene allergene : allergenes) {
                 if (ingredientContientAllergene(ingredient, allergene)) {
                     correspondances.add(new Correspondance(ingredient, allergene.getNom(), allergene.getGravite()));
@@ -97,7 +100,7 @@ public class AnalyseurAllergenes {
         if (texte == null) {
             return ingredients;
         }
-        for (String morceau : texte.split("[,;\\r\\n]+")) {
+        for (String morceau : texte.split("(?:[;\\r\\n]|(?<!\\d)[,.]|[,.](?!\\d))+")) {
             String ingredient = morceau.trim();
             if (!ingredient.isEmpty()) {
                 ingredients.add(ingredient);

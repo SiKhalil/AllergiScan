@@ -122,4 +122,31 @@
     <string name="mode_strict">Mode strict</string>
     <string name="mode_strict_desc">Toute correspondance est considérée comme un danger</string>
     <string name="parametres_enregistres">Paramètres enregistrés</string>
+
+    <string name="alternatives_titre">Remplacez par :</string>
+    <string name="alternative_ligne">%1$s → %2$s</string>
+
+    <string name="qr_bouton">Mon QR code</string>
+    <string name="qr_titre">Ma carte d\'allergies</string>
+    <string name="qr_message">Faites scanner ce code avec l\'appareil photo d\'un téléphone.</string>
+    <string name="qr_vide">Ajoutez d\'abord un allergène</string>
+    <string name="qr_erreur">Impossible de créer le QR code</string>
+
+    <string name="code_barres">Code-barres</string>
+    <string name="photo_etiquette">Photo étiquette</string>
+    <string name="code_barres_titre">Code-barres du produit</string>
+    <string name="code_barres_camera">Scanner avec la caméra</string>
+    <string name="code_barres_saisie">Saisir le code</string>
+    <string name="hint_code">Chiffres sous le code-barres</string>
+    <string name="rechercher">Rechercher</string>
+    <string name="recherche_en_cours">Recherche du produit…</string>
+    <string name="produit_introuvable">Produit introuvable. Saisissez les ingrédients à la main.</string>
+    <string name="produit_sans_ingredients">Ce produit n\'a pas de liste d\'ingrédients. Saisissez-la à la main.</string>
+    <string name="erreur_reseau">Pas de connexion. Réessayez plus tard.</string>
+    <string name="erreur_scanner">Scanner indisponible. Saisissez le code à la main.</string>
+    <string name="photo_titre">Lire une étiquette</string>
+    <string name="photo_camera">Prendre une photo</string>
+    <string name="photo_galerie">Choisir dans la galerie</string>
+    <string name="lecture_en_cours">Lecture de l\'étiquette…</string>
+    <string name="texte_introuvable">Aucun texte lisible sur cette image</string>
 </resources>

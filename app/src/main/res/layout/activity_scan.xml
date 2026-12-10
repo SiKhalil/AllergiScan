@@ -65,6 +65,38 @@
                     android:orientation="vertical"
                     android:padding="18dp">
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnCodeBarres"
+                            style="@style/BoutonContour"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/code_barres"
+                            android:textSize="13sp"
+                            app:icon="@drawable/ic_barcode" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPhoto"
+                            style="@style/BoutonContour"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:paddingStart="8dp"
+                            android:paddingEnd="8dp"
+                            android:text="@string/photo_etiquette"
+                            android:textSize="13sp"
+                            app:icon="@drawable/ic_camera" />
+                    </LinearLayout>
+
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilPlat"
                         style="@style/ChampTexte"
@@ -197,6 +229,18 @@
                         android:background="@drawable/bg_liste_problemes"
                         android:lineSpacingExtra="4dp"
                         android:padding="14dp"
+                        android:visibility="gone" />
+
+                    <TextView
+                        android:id="@+id/tvAlternatives"
+                        style="@style/TexteCorps"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_liste_problemes"
+                        android:lineSpacingExtra="4dp"
+                        android:padding="14dp"
+                        android:textColor="@color/colorPrimaryDark"
                         android:visibility="gone" />
 
                     <LinearLayout

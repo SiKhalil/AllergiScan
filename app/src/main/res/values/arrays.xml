@@ -68,6 +68,23 @@
         <item>Vérifiez les vins, vinaigres, fruits secs et jus industriels. Mentionnés sur l\'étiquette au-delà de 10 mg/kg.</item>
     </string-array>
 
+    <string-array name="alternatives">
+        <item>riz, maïs, sarrasin, quinoa, fécule de pomme de terre</item>
+        <item>boisson de riz, boisson d\'avoine, crème de coco, huile d\'olive</item>
+        <item>compote de pommes, banane écrasée, graines de lin</item>
+        <item>graines de tournesol grillées, pois chiches grillés</item>
+        <item>graines de courge, graines de tournesol, raisins frais</item>
+        <item>pois chiches, lentilles, jus de citron salé</item>
+        <item>poulet, lentilles, champignons</item>
+        <item>poulet, champignons, coeurs de palmier</item>
+        <item>champignons, poulet, courgettes</item>
+        <item>graines de pavot, graines de courge, huile d\'olive</item>
+        <item>fenouil, persil, carotte</item>
+        <item>jus de citron, curcuma, herbes fraîches</item>
+        <item>riz, maïs, fécule de pomme de terre</item>
+        <item>jus de citron, fruits frais</item>
+    </string-array>
+
     <string-array name="plats_noms">
         <item>Couscous à l\'agneau</item>
         <item>Brik à l\'oeuf</item>

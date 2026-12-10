@@ -51,6 +51,18 @@
                 android:text="@string/allergenes_astuce"
                 android:textColor="@color/colorWhiteSoft"
                 android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnQr"
+                style="@style/BoutonContour"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/qr_bouton"
+                android:textColor="@color/colorWhite"
+                app:icon="@drawable/ic_qr"
+                app:iconTint="@color/colorWhite"
+                app:strokeColor="@color/colorWhite" />
         </LinearLayout>
 
         <FrameLayout

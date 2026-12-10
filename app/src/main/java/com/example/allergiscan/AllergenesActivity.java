@@ -7,20 +7,29 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.zxing.WriterException;
 import com.example.allergiscan.data.Helper;
 import com.example.allergiscan.model.Allergene;
-import com.example.allergiscan.util.AnalyseurAllergenes;
+import com.example.allergiscan.util.Alternatives;
+import com.example.allergiscan.util.CarteAllergies;
+import com.example.allergiscan.util.PrefsManager;
+import com.example.allergiscan.util.QrCode;
 import com.example.allergiscan.util.Verdicts;
+
+import java.util.List;
 
 public class AllergenesActivity extends AppCompatActivity
         implements View.OnClickListener, AdapterView.OnItemClickListener {
@@ -30,6 +39,7 @@ public class AllergenesActivity extends AppCompatActivity
     private ListView lvAllergenes;
     private LinearLayout layoutVide;
     private FloatingActionButton fabAjouter;
+    private MaterialButton btnQr;
     private Helper helper;
     private SimpleCursorAdapter adapter;
 
@@ -51,6 +61,8 @@ public class AllergenesActivity extends AppCompatActivity
         lvAllergenes.setEmptyView(layoutVide);
         btnRetour.setOnClickListener(this);
         fabAjouter.setOnClickListener(this);
+        btnQr = findViewById(R.id.btnQr);
+        btnQr.setOnClickListener(this);
         lvAllergenes.setOnItemClickListener(this);
     }
 
@@ -98,13 +110,16 @@ public class AllergenesActivity extends AppCompatActivity
             finish();
         } else if (v == fabAjouter) {
             startActivity(new Intent(this, AllergeneFormActivity.class));
+        } else if (v == btnQr) {
+            afficherQrCode();
         }
     }
 
     @Override
     public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
         Allergene allergene = helper.getOneAllergene((int) id);
-        int index = indexFiche(allergene.getNom());
+        int index = Alternatives.indexDe(allergene.getNom(),
+                getResources().getStringArray(R.array.suggestions_noms));
         if (index == -1) {
             ouvrirFormulaire(allergene.getId());
         } else {
@@ -112,15 +127,32 @@ public class AllergenesActivity extends AppCompatActivity
         }
     }
 
-    private int indexFiche(String nom) {
-        String[] noms = getResources().getStringArray(R.array.suggestions_noms);
-        String nomNormalise = AnalyseurAllergenes.normaliser(nom);
-        for (int i = 0; i < noms.length; i++) {
-            if (AnalyseurAllergenes.normaliser(noms[i]).equals(nomNormalise)) {
-                return i;
-            }
+    private void afficherQrCode() {
+        List<Allergene> allergenes = helper.getListeAllergenes();
+        if (allergenes.isEmpty()) {
+            Toast.makeText(this, R.string.qr_vide, Toast.LENGTH_SHORT).show();
+            return;
         }
-        return -1;
+        String[] gravites = {getString(R.string.gravite_legere), getString(R.string.gravite_moderee),
+                getString(R.string.gravite_severe)};
+        PrefsManager prefs = new PrefsManager(this);
+        String texte = CarteAllergies.texte(prefs.getPrenom(), allergenes, gravites,
+                prefs.getContactNom(), prefs.getContactNumero());
+        ImageView image = new ImageView(this);
+        try {
+            image.setImageBitmap(QrCode.creer(texte, 800));
+        } catch (WriterException e) {
+            Toast.makeText(this, R.string.qr_erreur, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        image.setAdjustViewBounds(true);
+        image.setContentDescription(texte);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.qr_titre)
+                .setMessage(R.string.qr_message)
+                .setView(image)
+                .setPositiveButton(R.string.fermer, null)
+                .show();
     }
 
     private void afficherFiche(final Allergene allergene, int index) {
